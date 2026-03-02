@@ -1,0 +1,654 @@
+/* 薄荷绿主题 - 简洁清新风格 */
+:root {
+  --primary-color: #52c9a8;
+  --primary-light: #7dd9bf;
+  --primary-dark: #3ba88a;
+  --secondary-color: #a8e6cf;
+  --accent-color: #6fcf97;
+  --bg-gradient-start: #e8f8f5;
+  --bg-gradient-end: #d4f1e8;
+  --text-dark: #2c3e50;
+  --text-light: #5a6c7d;
+  --white: #ffffff;
+  --shadow: rgba(82, 201, 168, 0.15);
+  --border-radius: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  min-height: 100vh;
+  padding: 20px;
+  color: var(--text-dark);
+}
+
+header {
+  background: var(--white);
+  padding: 25px 30px;
+  border-radius: var(--border-radius);
+  margin-bottom: 25px;
+  box-shadow: 0 2px 20px var(--shadow);
+}
+
+header h1 {
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+nav button {
+  padding: 10px 24px;
+  background: var(--white);
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+nav button:hover {
+  background: var(--primary-color);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+main {
+  background: var(--white);
+  padding: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 20px var(--shadow);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--secondary-color);
+}
+
+.filter-bar button {
+  padding: 8px 18px;
+  background: var(--white);
+  border: 2px solid var(--secondary-color);
+  border-radius: 18px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-dark);
+  transition: all 0.3s ease;
+}
+
+.filter-bar button:hover {
+  background: var(--primary-color);
+  color: var(--white);
+  border-color: var(--primary-color);
+}
+
+.word-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+}
+
+.word-item {
+  padding: 18px;
+  background: var(--white);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid var(--secondary-color);
+}
+
+.word-item:hover {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px var(--shadow);
+}
+
+.word-item .russian {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+}
+
+.word-item:hover .russian {
+  color: var(--white);
+}
+
+.word-item .chinese {
+  display: block;
+  font-size: 15px;
+  color: var(--text-light);
+}
+
+.word-item:hover .chinese {
+  color: var(--white);
+}
+
+.word-detail {
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  color: var(--white);
+  border-radius: var(--border-radius);
+  margin-bottom: 25px;
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+.word-detail h2 {
+  font-size: 42px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.word-detail .meaning {
+  font-size: 22px;
+  margin-bottom: 15px;
+  opacity: 0.95;
+}
+
+.word-detail .grade {
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.audio-btn {
+  background: rgba(255,255,255,0.25);
+  border: 2px solid var(--white);
+  color: var(--white);
+  font-size: 28px;
+  cursor: pointer;
+  margin-left: 15px;
+  padding: 8px 16px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.audio-btn:hover {
+  background: rgba(255,255,255,0.4);
+  transform: scale(1.1);
+}
+
+.examples, .collocations {
+  margin-top: 25px;
+  text-align: left;
+  background: rgba(255,255,255,0.15);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.examples h3, .collocations h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid rgba(255,255,255,0.3);
+  padding-bottom: 10px;
+}
+
+.example-item {
+  margin-bottom: 12px;
+  padding: 12px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+}
+
+.russian-text {
+  font-size: 16px;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.chinese-text {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.collocations ul {
+  list-style: none;
+  padding: 0;
+}
+
+.collocations li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.action-buttons button {
+  padding: 12px 28px;
+  font-size: 15px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px var(--shadow);
+}
+
+.action-buttons button:nth-child(1) {
+  background: var(--primary-color);
+  color: var(--white);
+}
+
+.action-buttons button:nth-child(2) {
+  background: #ff6b6b;
+  color: var(--white);
+}
+
+.action-buttons button:nth-child(3) {
+  background: var(--accent-color);
+  color: var(--white);
+}
+
+.action-buttons button:nth-child(4) {
+  background: #95a5a6;
+  color: var(--white);
+}
+
+.action-buttons button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px var(--shadow);
+}
+
+#reviewPage h2, #calendarPage h2 {
+  color: var(--primary-color);
+  margin-bottom: 25px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 15px var(--shadow);
+}
+
+.calendar-header h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.calendar-header button {
+  background: rgba(255,255,255,0.25);
+  border: none;
+  color: var(--white);
+  padding: 8px 16px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.calendar-header button:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.calendar-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20px;
+  background: var(--white);
+  border-radius: 10px;
+  border: 2px solid var(--secondary-color);
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px var(--shadow);
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.weekday {
+  text-align: center;
+  padding: 10px;
+  font-weight: 600;
+  color: var(--primary-color);
+  background: var(--secondary-color);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  padding: 10px;
+  background: var(--white);
+  border-radius: 10px;
+  border: 2px solid var(--secondary-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-day.empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+
+.calendar-day.today {
+  border-color: var(--primary-color);
+  background: var(--secondary-color);
+}
+
+.calendar-day.has-words {
+  background: #fff8e1;
+  border-color: #ffc107;
+}
+
+.calendar-day:not(.empty):hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.day-number {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.day-count {
+  font-size: 11px;
+  color: #ffc107;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.date-detail {
+  margin-top: 30px;
+  padding: 20px;
+  background: var(--secondary-color);
+  border-radius: var(--border-radius);
+  min-height: 100px;
+}
+
+.date-detail h4 {
+  color: var(--primary-dark);
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.date-word-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.date-word-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--white);
+  border-radius: 8px;
+  border-left: 4px solid var(--primary-color);
+}
+
+.word-russian {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-dark);
+  flex: 1;
+}
+
+.word-meaning {
+  font-size: 14px;
+  color: var(--text-light);
+  flex: 2;
+}
+
+.word-status {
+  font-size: 13px;
+  color: var(--primary-color);
+  flex: 1;
+  text-align: right;
+}
+
+.no-data {
+  text-align: center;
+  color: var(--text-light);
+  padding: 20px;
+}
+
+.dictation-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.dictation-controls button {
+  padding: 12px 30px;
+  font-size: 16px;
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px var(--shadow);
+}
+
+.dictation-controls button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px var(--shadow);
+}
+
+.dictation-content {
+  min-height: 300px;
+  padding: 20px;
+}
+
+.dictation-question {
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+.question-number {
+  font-size: 16px;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+.chinese-prompt {
+  font-size: 32px;
+  margin: 30px 0;
+  font-weight: 600;
+}
+
+.play-audio-btn {
+  background: rgba(255,255,255,0.25);
+  border: 2px solid var(--white);
+  color: var(--white);
+  padding: 10px 20px;
+  font-size: 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 20px 0;
+  transition: all 0.3s ease;
+}
+
+.play-audio-btn:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.dictation-input {
+  width: 80%;
+  max-width: 400px;
+  padding: 15px;
+  font-size: 18px;
+  border: 2px solid var(--white);
+  border-radius: 10px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.dictation-question button[onclick*="submitAnswer"] {
+  background: var(--white);
+  color: var(--primary-color);
+  padding: 12px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dictation-question button[onclick*="submitAnswer"]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.dictation-score {
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  color: var(--white);
+  border-radius: var(--border-radius);
+  margin-bottom: 30px;
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+.score-display {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 20px 0;
+}
+
+.score-detail {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.answer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.answer-item {
+  display: flex;
+  padding: 15px;
+  border-radius: 10px;
+  border-left: 4px solid;
+  transition: all 0.3s ease;
+}
+
+.answer-item.correct {
+  background: #e8f5e9;
+  border-color: var(--primary-color);
+}
+
+.answer-item.wrong {
+  background: #ffebee;
+  border-color: #ff6b6b;
+}
+
+.answer-number {
+  font-size: 18px;
+  font-weight: 600;
+  margin-right: 15px;
+  min-width: 30px;
+  color: var(--text-dark);
+}
+
+.answer-content {
+  flex: 1;
+}
+
+.answer-meaning {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+}
+
+.answer-correct {
+  font-size: 14px;
+  color: var(--primary-color);
+  margin-bottom: 5px;
+}
+
+.answer-user {
+  font-size: 14px;
+  color: var(--text-light);
+}

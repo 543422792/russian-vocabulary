@@ -1,0 +1,621 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+header {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  color: #667eea;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+nav button {
+  padding: 10px 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+nav button:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+}
+
+main {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #eee;
+}
+
+.filter-bar button {
+  padding: 8px 16px;
+  background: #f0f0f0;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.filter-bar button:hover {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.word-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 15px;
+}
+
+.word-item {
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.word-item:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.word-item .russian {
+  display: block;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.word-item:hover .russian {
+  color: white;
+}
+
+.word-item .chinese {
+  display: block;
+  font-size: 16px;
+  color: #666;
+}
+
+.word-item:hover .chinese {
+  color: white;
+}
+
+.word-detail {
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.word-detail h2 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.word-detail .meaning {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.word-detail .grade {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.action-buttons button {
+  padding: 12px 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.action-buttons button:nth-child(1) {
+  background: #4caf50;
+  color: white;
+}
+
+.action-buttons button:nth-child(2) {
+  background: #f44336;
+  color: white;
+}
+
+.action-buttons button:nth-child(3) {
+  background: #2196f3;
+  color: white;
+}
+
+.action-buttons button:nth-child(4) {
+  background: #9e9e9e;
+  color: white;
+}
+
+.action-buttons button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.calendar-day {
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  text-align: center;
+  border: 2px solid #eee;
+}
+
+.calendar-day.has-words {
+  background: #e3f2fd;
+  border-color: #2196f3;
+}
+
+.calendar-day .date {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.calendar-day .count {
+  font-size: 18px;
+  font-weight: bold;
+  color: #2196f3;
+}
+
+#reviewPage h2, #calendarPage h2 {
+  color: #667eea;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.audio-btn {
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  margin-left: 15px;
+  transition: transform 0.2s;
+}
+
+.audio-btn:hover {
+  transform: scale(1.2);
+}
+
+.examples, .collocations {
+  margin-top: 30px;
+  text-align: left;
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.examples h3, .collocations h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid rgba(255,255,255,0.3);
+  padding-bottom: 10px;
+}
+
+.example-item {
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 5px;
+}
+
+.russian-text {
+  font-size: 18px;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.chinese-text {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.collocations ul {
+  list-style: none;
+  padding: 0;
+}
+
+.collocations li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.dictation-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.dictation-controls button {
+  padding: 12px 30px;
+  font-size: 16px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dictation-controls button:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+}
+
+.dictation-content {
+  min-height: 300px;
+  padding: 20px;
+}
+
+.dictation-question {
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 10px;
+}
+
+.question-number {
+  font-size: 18px;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+.chinese-prompt {
+  font-size: 32px;
+  margin: 30px 0;
+  font-weight: bold;
+}
+
+.play-audio-btn {
+  background: rgba(255,255,255,0.2);
+  border: 2px solid white;
+  color: white;
+  padding: 10px 20px;
+  font-size: 24px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 20px 0;
+}
+
+.play-audio-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.dictation-input {
+  width: 80%;
+  max-width: 400px;
+  padding: 15px;
+  font-size: 20px;
+  border: 2px solid white;
+  border-radius: 5px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.dictation-question button[onclick*="submitAnswer"] {
+  background: #4caf50;
+  color: white;
+  padding: 12px 40px;
+  font-size: 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.dictation-question button[onclick*="submitAnswer"]:hover {
+  background: #45a049;
+}
+
+.dictation-score {
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.score-display {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.score-detail {
+  font-size: 20px;
+  opacity: 0.9;
+}
+
+.answer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.answer-item {
+  display: flex;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 5px solid;
+}
+
+.answer-item.correct {
+  background: #e8f5e9;
+  border-color: #4caf50;
+}
+
+.answer-item.wrong {
+  background: #ffebee;
+  border-color: #f44336;
+}
+
+.answer-number {
+  font-size: 20px;
+  font-weight: bold;
+  margin-right: 15px;
+  min-width: 30px;
+}
+
+.answer-content {
+  flex: 1;
+}
+
+.answer-meaning {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.answer-correct {
+  font-size: 16px;
+  color: #4caf50;
+  margin-bottom: 5px;
+}
+
+.answer-user {
+  font-size: 16px;
+  color: #666;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 10px;
+}
+
+.calendar-header button {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  padding: 8px 15px;
+  font-size: 18px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.calendar-header button:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.calendar-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border: 2px solid #eee;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #666;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.weekday {
+  text-align: center;
+  padding: 10px;
+  font-weight: bold;
+  color: #667eea;
+  background: #f0f0f0;
+  border-radius: 5px;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  padding: 10px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border: 2px solid #eee;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-day.empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+
+.calendar-day.today {
+  border-color: #667eea;
+  background: #e3f2fd;
+}
+
+.calendar-day.has-words {
+  background: #fff3e0;
+  border-color: #ff9800;
+}
+
+.calendar-day:not(.empty):hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.day-number {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.day-count {
+  font-size: 12px;
+  color: #ff9800;
+  margin-top: 5px;
+}
+
+.date-detail {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  min-height: 100px;
+}
+
+.date-detail h4 {
+  color: #667eea;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.date-word-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.date-word-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: white;
+  border-radius: 5px;
+  border-left: 4px solid #667eea;
+}
+
+.word-russian {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.word-meaning {
+  font-size: 16px;
+  color: #666;
+  flex: 2;
+}
+
+.word-status {
+  font-size: 14px;
+  color: #999;
+  flex: 1;
+  text-align: right;
+}
+
+.no-data {
+  text-align: center;
+  color: #999;
+  padding: 20px;
+}

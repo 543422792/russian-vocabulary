@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>俄语单词学习系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>俄语单词学习系统</h1>
+        <nav>
+            <button onclick="showHomePage()">词库</button>
+            <button onclick="showReviewPage()">今日复习</button>
+            <button onclick="showCalendarPage()">学习日历</button>
+            <button onclick="showDictationPage()">听写检验</button>
+        </nav>
+    </header>
+
+    <main>
+        <div id="homePage" class="page">
+            <div id="gradeFilter" class="filter-bar"></div>
+            <div id="wordList" class="word-list"></div>
+        </div>
+
+        <div id="studyPage" class="page" style="display:none;">
+            <div id="wordDisplay" class="word-detail"></div>
+            <div class="action-buttons">
+                <button onclick="markKnown()">认识</button>
+                <button onclick="markUnknown()">不认识</button>
+                <button onclick="addToReview()">加入复习</button>
+                <button onclick="backToList()">返回</button>
+            </div>
+        </div>
+
+        <div id="reviewPage" class="page" style="display:none;">
+            <h2>今日复习</h2>
+            <div id="reviewList"></div>
+        </div>
+
+        <div id="calendarPage" class="page" style="display:none;">
+            <h2>学习日历</h2>
+            <div id="calendar"></div>
+        </div>
+
+        <div id="dictationPage" class="page" style="display:none;">
+            <h2>听写检验</h2>
+            <div class="dictation-controls">
+                <button onclick="startDictation()">开始听写</button>
+                <button onclick="stopDictation()">结束听写</button>
+            </div>
+            <div id="dictationContent" class="dictation-content"></div>
+            <div id="dictationResult" class="dictation-result"></div>
+        </div>
+    </main>
+
+    <script src="js/audio.js"></script>
+    <script src="js/ebbinghaus.js"></script>
+    <script src="js/dictation.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/app.js"></script>
+    <script>init();</script>
+</body>
+</html>
