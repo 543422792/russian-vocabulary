@@ -2,17 +2,23 @@
 const REVIEW_INTERVALS = [1, 2, 4, 7, 15, 30];
 
 class EbbinghausScheduler {
-  constructor() {
+  constructor(storageKey) {
+    this.storageKey = storageKey || 'learningProgress';
+    this.loadProgress();
+  }
+
+  setStorageKey(key) {
+    this.storageKey = key;
     this.loadProgress();
   }
 
   loadProgress() {
-    const saved = localStorage.getItem('learningProgress');
+    const saved = localStorage.getItem(this.storageKey);
     this.progress = saved ? JSON.parse(saved) : {};
   }
 
   saveProgress() {
-    localStorage.setItem('learningProgress', JSON.stringify(this.progress));
+    localStorage.setItem(this.storageKey, JSON.stringify(this.progress));
   }
 
   addWord(wordId) {

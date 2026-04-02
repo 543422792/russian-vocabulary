@@ -1,0 +1,14 @@
+{
+  "name": "russian-vocabulary-desktop",
+  "version": "1.0.0",
+  "description": "Desktop wrapper for the Russian vocabulary study website.",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "electron-packager . RussianVocabularyStudy --platform=win32 --arch=x64 --out=release --overwrite --prune=true --ignore=\"^/release($|/)\" --ignore=\"^/dist($|/)\" --ignore=\"^/node_modules($|/)\" --ignore=\"^/.git($|/)\" --ignore=\"\\.py$\" --ignore=\"\\.docx$\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^37.2.0"
+  }
+}

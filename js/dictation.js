@@ -31,14 +31,14 @@ class DictationModule {
     content.innerHTML = `
       <div class="dictation-question">
         <div class="question-number">第 ${this.currentIndex + 1} / ${this.currentWords.length} 题</div>
-        <div class="chinese-prompt">${word.meaning}</div>
         <button class="play-audio-btn" onclick="dictation.playCurrentWord()">🔊 播放发音</button>
-        <input type="text" id="dictationInput" class="dictation-input" placeholder="请输入俄语单词">
+        <input type="text" id="dictationInput" class="dictation-input" placeholder="请输入汉语">
         <button onclick="dictation.submitAnswer()">提交</button>
       </div>
     `;
     
     document.getElementById('dictationInput').focus();
+    this.playCurrentWord();
   }
 
   playCurrentWord() {
@@ -51,12 +51,14 @@ class DictationModule {
   submitAnswer() {
     const input = document.getElementById('dictationInput');
     const userAnswer = input.value.trim();
-    const correctAnswer = this.currentWords[this.currentIndex].word;
+    const word = this.currentWords[this.currentIndex];
+    const meanings = word.meaning.replace(/[；;，,]/g, '|').split('|').map(s => s.trim()).filter(Boolean);
+    const isCorrect = meanings.some(m => userAnswer === m) || userAnswer === word.meaning;
     
     this.answers.push({
-      word: this.currentWords[this.currentIndex],
+      word: word,
       userAnswer: userAnswer,
-      correct: userAnswer.toLowerCase() === correctAnswer.toLowerCase()
+      correct: isCorrect
     });
     
     this.currentIndex++;
@@ -84,8 +86,8 @@ class DictationModule {
         <div class="answer-item ${statusClass}">
           <div class="answer-number">${index + 1}.</div>
           <div class="answer-content">
-            <div class="answer-meaning">${answer.word.meaning}</div>
-            <div class="answer-correct">正确答案: ${answer.word.word}</div>
+            <div class="answer-meaning">${answer.word.word}</div>
+            <div class="answer-correct">正确答案: ${answer.word.meaning}</div>
             <div class="answer-user">你的答案: ${answer.userAnswer || '(未作答)'}</div>
           </div>
         </div>
